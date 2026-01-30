@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20; // 1. Version Pragma
+
+contract SimpleStorage {
+    // 2. State Variable (Stored on blockchain)
+    uint256 private myNumber;
+    address public owner;
+
+    // 3. Event (Logs changes for the frontend)
+    event NumberUpdated(uint256 oldNumber, uint256 newNumber);
+
+    // 4. Constructor (Runs once on deployment)
+    constructor() {
+        owner = msg.sender; // Sets the deployer as the owner
+        myNumber = 0;
+    }
+
+    // 5. Modifier (Access Control)
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Not the contract owner");
+        _; // This underscore represents where the function body runs
+    }
+
+    // 6. Write Function (Costs Gas)
+    function setNumber(uint256 _newNumber) public onlyOwner {
+        uint256 oldNumber = myNumber;
+        myNumber = _newNumber;
+        
+        emit NumberUpdated(oldNumber, _newNumber);
+    }
+
+    // 7. Read Function (Free to call)
+    function getNumber() public view returns (uint256) {
+        return myNumber;
+    }
+}
